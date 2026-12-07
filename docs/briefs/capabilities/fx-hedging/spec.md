@@ -190,7 +190,7 @@ Base-case outcome at `S_T` = `S0_in` = 1.12, at placeholder values. This block i
 
 ---
 
-## 9. Limitations, Known Risks & Next Steps
+## 9. Limitations, Known Risks 
 
 **Limitations.** This specification does not incorporate:
 - Partial, layered, or dynamic hedging (a static, full-notional hedge at inception)
