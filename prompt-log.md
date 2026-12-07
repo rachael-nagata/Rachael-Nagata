@@ -13,29 +13,20 @@ Commit message: Move capabilities README to top level
 **What was wrong:** was the wrong scenario so I had to change my hypothesis 
 **How I caught it:** looked at the professors email with my scenario
 
-## Stage 2: Model Specification (Game Licensing, Scenario 4)
+## 2026-12-06
+What I asked: help writing the Stage 2 spec for my scenario (Scenario 4, game licensing) and putting it in GitHub.
+What the assistant produced: a spec with interest rates of 4.00% (USD) and 2.65% (EUR) for R_USD and R_FC. They were not sourced.
+What was wrong: those numbers were central bank policy rates, not the 6-month rates the spec needs. The Stage 2 page says rates must come from the market with a source and a date.
+How I caught it: I asked the assistant to look up the real 6-month rates. It reported that its earlier numbers were the wrong kind of rate. I replaced them with R_USD = 4.52% (Fed H.15 6-month Treasury yield, Dec 4, 2026) and R_FC = 3.134% (6-month Euribor, Dec 4, 2026), both flagged as placeholders in §2.
 
-**Date:** 2026-12-06
-**LLM used:** Claude
+## 2026-12-06
+What I asked: how to answer my professor's feedback about which inputs decide whether my falsifier thresholds are crossed.
+What the assistant produced: a spec whose §7 rule 6 had typed dollar amounts (USD 3,048,300 and USD 3,043,300) and no section explaining which inputs decide those tests.
+What was wrong: the spec only listed inputs. It did not connect them to the brief's thresholds or say where each one comes from, so the professor's question was unanswered.
+How I caught it: the professor's feedback ("Looking ahead") asked the question directly. I added §7.1, which names the deciding inputs and their Stage-4 sources, and changed rule 6 to use formulas (FC_AMT × F0_in + 5,000 and FC_AMT × F0_in).
 
-### Prompts
-1. Gave Claude the Stage 2 page, asked for help writing the spec in GitHub. Claude produced a skeleton and then a full first draft using my scenario email (EUR 2,600,000, 182 days, forward 1.1705, premiums 0.0194 and 0.0296) and my Stage 1 brief.
-2. Pasted my professor's feedback from the last sweep ("which inputs in your Stage 2 specification decide whether those thresholds are crossed, and where will each come from?") and asked how to answer it in the spec.
-3. Pasted the course's `template-spec.md` and asked Claude to check my spec against it and the Stage 2 page.
-
-### Gaps found and how I fixed them (before / after)
-
-| # | Gap found in my draft | Before | After |
-|---|---|---|---|
-| 1 | Interest rates had no real source or date | R_USD and R_FC were guesses (4.00% and 2.65%) that turned out to be policy rates, not 6-month rates | R_USD = 4.52% (Fed H.15 6-month constant-maturity Treasury yield, Dec 4, 2026 release); R_FC = 3.134% (6-month Euribor, Dec 4, 2026); both flagged "indicative, replaced with live data at Stage 4" in §2 |
-| 2 | Call option payoff was undefined | §5 had no call formula | §5 now defines USD_CALL = FC_AMT × F0_in + FC_AMT × max(S_T − K_CALL, 0) − FC_AMT × PREM_CALL, marked "proposed, confirm with instructor" |
-| 3 | Professor's question about the falsifier thresholds was unanswered | §7 rule 6 used typed dollar amounts (USD 3,048,300 and USD 3,043,300) | Added §7.1 naming the inputs that decide each test and their Stage-4 sources; rule 6 now uses FC_AMT × F0_in + 5,000 and FC_AMT × F0_in |
-| 4 | Single-point outputs had no defined settlement spot | §8 said "at the chosen S_T" with no input for it | Added the S_T_SEL scenario cell to §2 |
-| 5 | Parity check had no tolerance | "within rounding" | "no more than 0.0005 USD per EUR" |
-| 6 | Spec did not follow the template | No metadata table, no derived-values table, no hedge-profit columns, no base-case table, no change log | Added all of them (§2.2, §6, §8.1, Appendix A) |
-
-### Accepted / rejected
-- **Accepted:** every fix in the table above, the dated market inputs, and the template's derived-values and base-case tables.
-- **Rejected:** the university header block in the template (I am writing as the company's analyst, so the UH branding doesn't belong). I also deleted the "Next steps" paragraph because the Stage 2 page asks for no filler.
-- **Rejected the template's premium treatment:** the template future-values the option premium at R_USD, but I kept face value (USD 50,440) to match my Stage 1 brief and the Stage 2 page's put formula. I noted the future-value variant as an improvement in §9.
-- **Open issue I chose to document rather than hide:** the 1.1705 forward is far above what spot and rates imply (F_IMPLIED is about 1.1277), so the parity and money-market checks will flag. I documented this in §4 and did not change F0_in. I plan to ask the instructor for a requote.
+## 2026-12-06
+What I asked: check my spec against the course's template-spec.md and the Stage 2 page.
+What the assistant produced: a spec that used the Stage 2 page's eight sections but had no metadata table, no derived-values table, no hedge-profit columns or base-case table, and no change log.
+What was wrong: the Stage 2 page says to start from the template, and mine was missing several of the template's required pieces. The call option payoff was also undefined and the parity check had no tolerance.
+How I caught it: I pasted the template and compared it with my spec. I added §2.2, hedge-profit and winner columns in §6, the base-case table in §8.1, the change log, the call formula in §5 (marked "proposed, confirm with instructor"), and a 0.0005 parity tolerance. I removed the university header because I'm writing as the company's analyst.
