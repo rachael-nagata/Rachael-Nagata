@@ -32,7 +32,7 @@
 
 ### 6. Confirmed: formulas and named ranges
 - **Checked:** Name Manager and the formula bar on every gray cell.
-- **Found:** [write what you saw, for example: all ten contract names exist and each points to the right Inputs cell; every output cell holds a formula.]
+- **Found:** all ten contract names exist and each points to the right Inputs cell; every output cell holds a formula.
 - **Did:** no change needed.
 
 ### 7. Confirmed: sensitivity table recalculates
