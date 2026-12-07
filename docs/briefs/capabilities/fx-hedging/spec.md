@@ -203,8 +203,6 @@ Base-case outcome at `S_T` = `S0_in` = 1.12, at placeholder values. This block i
 - The call payoff in §5 is proposed and not yet confirmed.
 - Premium future-valuing at `R_USD` and separate day-count bases for each currency are possible improvements to the build.
 
-**Next steps.** Stage 3 builds the workbook using §5 as the instruction block and §7 as the audit checklist. Stage 4 replaces the placeholders with market data from one date. Stage 5 reconciles the workbook to the hand calculations and delivers the decision memo.
-
 ---
 
 ## Appendix A: Change Log
