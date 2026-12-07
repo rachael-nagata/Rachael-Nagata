@@ -86,9 +86,36 @@ K_PUT and K_CALL are formulas pointing to S0_in, so they move with spot at Stage
 3. **Hand checks at placeholder values:** forward proceeds equal USD 3,043,300; put premium total equals USD 50,440; call premium total equals USD 76,960; unhedged at S_T = 1.12 equals USD 2,912,000; unhedged at S_T = 1.07 equals USD 2,782,000.
 4. **Put floor:** for any S_T at or below K_PUT, put net proceeds are constant and equal to FC_AMT × K_PUT − FC_AMT × PREM_PUT.
 5. **Money-market at S_T:** money-market proceeds do not vary with S_T.
-6. **Brief's wrong-test:** across S_T from 1.07 to 1.1705, flag any case where money-market exceeds USD 3,048,300 or put net exceeds USD 3,043,300.
+6. **Brief's wrong-test:** across S_T from 1.07 to 1.1705, flag any case where money-market exceeds USD FC_AMT × F0_in + 5,000 or put net exceeds FC_AMT × F0_in.
 7. **Sensitivity grid:** first row equals 0.95 × S0_in, last equals 1.05 × S0_in, step is 1%.
 8. **No error cells anywhere.** Every output cell is a formula; no hardcoded results; inputs typed only on Inputs.
+
+### 7.1 Inputs that decide the brief's falsifier
+
+The brief says the forward is wrong if either test below is crossed. These are the inputs that decide each test, and where each comes from.
+
+**Test 1: money-market proceeds exceed forward proceeds by more than USD 5,000.**
+- Money-market proceeds = FC_AMT × S0_in × (1 + R_USD × T_DAYS/360) / (1 + R_FC × T_DAYS/360).
+- Threshold = FC_AMT × F0_in + 5,000 (a formula, not a typed number).
+- Crossed only if F_implied is above (FC_AMT × F0_in + 5,000) / FC_AMT, about 1.1724 at placeholder values.
+
+**Test 2: put net proceeds exceed forward proceeds at any S_T from 1.07 to F0_in.**
+- Put net = FC_AMT × max(S_T, K_PUT) − FC_AMT × PREM_PUT.
+- Threshold = FC_AMT × F0_in.
+- With K_PUT = S0_in, at S_T = F0_in this is crossed only if PREM_PUT is negative, so PREM_PUT is the deciding input.
+
+| Input | Decides | Stage-4 source |
+|---|---|---|
+| S0_in | Test 1 and Test 2 (through K_PUT) | ECB euro reference rate, dated |
+| R_USD | Test 1 | Fed H.15 6-month Treasury bill, same date as S0_in |
+| R_FC | Test 1 | 6-month Euribor, same date as S0_in |
+| T_DAYS | Test 1 | Scenario 4 (182); recomputed from the actual settlement date |
+| F0_in | Both thresholds | Bank quote (instructor); never replaced |
+| FC_AMT | Both thresholds | Scenario 4 invoice |
+| PREM_PUT | Test 2 | Scenario 4, then a bank quote at Stage 4 |
+| S_T | Test 2 | Sensitivity grid, plus extra rows at 1.07 and at F0_in |
+
+Because the test range is 1.07 to F0_in, the sensitivity tab must include rows at S_T = 1.07 and S_T = F0_in, even if they fall between the 1% steps.
 
 ## 8. Outputs (gray cells)
 
