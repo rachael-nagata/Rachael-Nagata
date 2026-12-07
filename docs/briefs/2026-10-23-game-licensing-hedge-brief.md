@@ -1,5 +1,4 @@
-## To:CFO
-**From:** Rachael Nagata
+
 ---
 title: Game Licensing Hedge Brief
 scenario: game-licensing
@@ -12,6 +11,9 @@ revised: 2026-11-18
 status: committed
 hypothesis: "We expect the forward to leave us with the most dollars if the euro ends below 1.1705, because the forward rate gives us a better rate than the market."
 ---
+
+**To:** CFO
+**From:** Rachael Nagata
 
 ## The Exposure
 
