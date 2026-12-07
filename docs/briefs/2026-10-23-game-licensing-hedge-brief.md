@@ -1,3 +1,5 @@
+**To:** CFO
+**From:** Rachael Nagata
 ---
 title: Game Licensing Hedge Brief
 scenario: game-licensing
