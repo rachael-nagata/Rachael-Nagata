@@ -18,10 +18,6 @@ hypothesis: "We expect the forward to leave us with the most dollars if the euro
 
 ## The Exposure
 
-**To:** CFO
-**From:** Rachael Nagata
-
-## The Exposure
 
 Our company expects to receive 2,600,000 euros in 182 days from a French publisher for game licensing royalties. Since we budget in dollars, what matters is how many USD those euros are worth. The euro amount is fixed, but the dollar amount is not because the dollar exchange rate will fluctuate between now and then.
 ## What a Bad Move Costs
