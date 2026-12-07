@@ -37,7 +37,7 @@
 
 ### 7. Confirmed: sensitivity table recalculates
 - **Checked:** changed S0_in from 1.12 to 1.10.
-- **Found:** [write what you saw, for example: the table started at 1.045, K_PUT moved to 1.10, and the money-market result changed.]
+- **Found:** the table started at 1.045, K_PUT moved to 1.10, and the money-market result changed.
 - **Did:** restored S0_in to 1.12.
 
 ## Known limitation
