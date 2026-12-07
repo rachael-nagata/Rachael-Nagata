@@ -1,4 +1,4 @@
-**To:** CFO
+## To:CFO
 **From:** Rachael Nagata
 ---
 title: Game Licensing Hedge Brief
