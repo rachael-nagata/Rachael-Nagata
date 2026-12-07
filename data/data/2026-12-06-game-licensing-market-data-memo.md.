@@ -67,11 +67,13 @@ No input was changed to make a check pass. Both failures trace to the quoted for
 
 | Output | Workbook | FX Lab | Difference |
 |---|---|---|---|
-| Forward proceeds | USD 3,043,300 | [enter] | [enter] |
-| Money-market proceeds | USD 2,827,491 | [enter] | [enter] |
-| Put net proceeds at S_T = S0_in | USD 2,757,820 | [enter] | [enter] |
+| Forward proceeds | USD 3,043,300 | USD 3,043,300 | 0 |
+| Money-market proceeds | USD 2,827,491 | USD 2,827,491 | 0 |
+| Put net proceeds at S_T = S0_in | USD 2,757,820 | USD 2,757,820 | 0 |
+| CIP-implied forward | 1.0875 | 1.0875 | 0 |
+| Parity gap (USD on receivable) | +215,809 (quote minus implied) | −215,809 (implied minus quote) | Same size, opposite sign convention |
 
-Resolution: [write whether they agree; if not, what you found, for example a day-count or premium treatment difference, and which side was wrong].
+Resolution: my first Lab run differed from the workbook by USD 26 on the money-market and unhedged figures because I typed spot as 1.08011 instead of 1.0801 (2,600,000 × 0.00001 = USD 26). I also mistyped the call premium as 0.0194 instead of 0.0296; the Lab shows no call output, so no displayed result changed. After correcting both inputs, the Lab and the workbook agree to the dollar. The Lab subtracts the put premium at face value, matching my spec. The parity gap is not a formula error: both tools agree on it, so it reflects the bank's quote of 1.1705 against the CIP-implied forward of 1.0875, and a requote was requested. The Lab has no call output, so the call strategy could not be cross-checked.
 
 ## 7. Open items for Stage 5
 
