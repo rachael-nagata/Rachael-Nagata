@@ -22,19 +22,19 @@ All values below are **indicative, replaced with live market data at Stage 4** u
 | Name | Value | Unit | Stage-4 source |
 |---|---|---|---|
 | FC_AMT | 2,600,000 | EUR | Scenario 4 (fixed, not a placeholder) |
-| S0_in | 1.12 (indicative, replaced with live data at Stage 4; Google quote, Oct 30, 2026) | USD per EUR | ECB euro reference rate on the Stage-4 date, cited with date |
+| S0_in | 1.12 (indicative, replaced with live data at Stage 4; Google quote, Oct 30, 2026; ECB reference rate that day 1.1172) | USD per EUR | ECB euro reference rate on the Stage-4 date, cited with date |
 | F0_in | 1.1705 | USD per EUR | Bank quote from Scenario 4; not a placeholder, never substituted |
-| R_USD | X.XX% annual, ACT/360 (indicative, replaced with live data at Stage 4; Fed H.15 6-month Treasury bill, date) | Annual % | Fed H.15, 6-month Treasury bill, dated |
+| R_USD | 4.52% annual, ACT/360 (indicative, replaced with live data at Stage 4; Fed H.15 6-month constant-maturity Treasury yield, release of Dec 4, 2026) | Annual % | Fed H.15 6-month Treasury yield, same date as S0_in |
 | R_FC | 3.134% annual, ACT/360 (indicative, replaced with live data at Stage 4; 6-month Euribor fixing, Dec 4, 2026) | Annual % | 6-month Euribor fixing, same date as S0_in |
 | K_PUT | = S0_in (1.12) | USD per EUR | Scenario 4: strike at spot |
 | K_CALL | = S0_in (1.12) | USD per EUR | Scenario 4: strike at spot |
-
-**S_T_SEL (scenario cell, in addition to the ten names):** the settlement spot used for the single-point outputs in §8. Typed on the Inputs tab, default = S0_in, unit USD per EUR. The Sensitivity tab builds its own S_T grid from S0_in and does not use S_T_SEL.
 | PREM_PUT | 0.0194 (indicative, replaced with live data at Stage 4) | USD per EUR | Scenario 4; bank quote at Stage 4 |
 | PREM_CALL | 0.0296 (indicative, replaced with live data at Stage 4) | USD per EUR | Scenario 4; bank quote at Stage 4 |
 | T_DAYS | 182 | Days | Scenario 4 |
 
 K_PUT and K_CALL are formulas pointing to S0_in, so they move with spot at Stage 4.
+
+**S_T_SEL (scenario cell, in addition to the ten names):** the settlement spot used for the single-point outputs in §8. Typed on the Inputs tab, default = S0_in, unit USD per EUR. The Sensitivity tab builds its own S_T grid from S0_in and does not use S_T_SEL.
 
 ## 3. Tab Architecture
 
@@ -56,7 +56,7 @@ K_PUT and K_CALL are formulas pointing to S0_in, so they move with spot at Stage
 - The publisher pays in full and on time; no credit or timing risk.
 - One settlement date; options are European and settle at S_T.
 - Borrowing capacity is sufficient for the money-market loan.
-- - The placeholder spot (Oct 30, 2026) and placeholder rates (Dec 4, 2026) are from different dates. At Stage 4 all three are replaced with values from one date.
+- The placeholder spot (Oct 30, 2026) and placeholder rates (Dec 4, 2026) are from different dates. At Stage 4 all three are replaced with values from one date.
 - The 6-month Treasury yield is quoted on an investment basis, not ACT/360. It is used as R_USD directly, as a simplification, and the difference is noted in the memo.
 - Known data issue: at placeholder values, F_implied is about 1.1277, while F0_in is 1.1705. The money-market proceeds are then about USD 2,932,100, roughly USD 111,000 below the forward. The parity and money-market checks in §7 are therefore expected to flag. F0_in is not changed; a requote is requested from the bank (the instructor).
 
