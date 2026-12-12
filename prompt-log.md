@@ -55,5 +55,61 @@ What the assistant produced: a list of six tests to run (Name Manager, formula b
 What was wrong: [write what you actually found, or write "nothing broke" if that is true].
 How I caught it: changed S0_in from 1.12 to 1.10 and confirmed the sensitivity table started at 1.045, K_PUT moved to 1.10, and the money-market result changed; then restored 1.12.
 
-## 2026-12-11
+## 2026-12-08
 Using only the two attached documents, compute the USD proceeds of every strategy they describe (no hedge, forward, money-market, put, and call strategy) at settlement spot rates of 0.95 × S0, S0, and 1.05 × S0, showing your calculations. Then recommend a strategy to the CFO.
+
+## Appendix A: Raw LLM output
+I used the live Stage-4 inputs from the memo. They replace the spec's placeholder values.
+
+Inputs: FC_AMT = EUR 2,600,000; S0 = K_PUT = K_CALL = 1.0801; F0 = 1.1705; R_USD = 4.51%; R_FC = 3.134%; T = 182 days, so T/360 = 0.505556; PREM_PUT = 0.0194; PREM_CALL = 0.0296.
+
+Settlement spots: 0.95 × 1.0801 = 1.026095, then S0 = 1.0801, then 1.05 × 1.0801 = 1.134105. The memo rounds the first and last to 1.0261 and 1.1341.
+
+Calculations
+
+Unhedged = 2,600,000 × S_T
+
+1.026095 gives 2,667,847
+1.0801 gives 2,808,260
+1.134105 gives 2,948,673
+
+Forward = 2,600,000 × 1.1705 = 3,043,300 at every spot.
+
+Money market (the same at every spot):
+
+Borrow = 2,600,000 / (1 + 0.03134 × 0.505556) = 2,600,000 / 1.0158441 = EUR 2,559,447.82
+Convert = 2,559,447.82 × 1.0801 = USD 2,764,459.60
+Invest = 2,764,459.60 × (1 + 0.0451 × 0.505556) = 2,764,459.60 × 1.0228006 = 2,827,491
+
+Put = 2,600,000 × max(S_T, 1.0801) − 2,600,000 × 0.0194. The premium total is 50,440.
+
+At 1.026095 and at 1.0801, the floor applies: 2,808,260 − 50,440 = 2,757,820
+At 1.134105: 2,948,673 − 50,440 = 2,898,233
+
+Call strategy (forward plus call) = 3,043,300 + 2,600,000 × max(S_T − 1.0801, 0) − 76,960. The premium total is 2,600,000 × 0.0296 = 76,960.
+
+At 1.026095 and at 1.0801, the call expires worthless: 3,043,300 − 76,960 = 2,966,340
+At 1.134105, the call pays 2,600,000 × 0.054005 = 140,413, so the total is 3,106,753
+Results (USD; hedge profit vs no hedge in brackets)
+Strategy	S_T = 1.026095	S_T = 1.0801	S_T = 1.134105
+No hedge	2,667,847	2,808,260	2,948,673
+Forward	3,043,300 (+375,453)	3,043,300 (+235,040)	3,043,300 (+94,627)
+Money market	2,827,491 (+159,644)	2,827,491 (+19,231)	2,827,491 (−121,182)
+Put	2,757,820 (+89,973)	2,757,820 (−50,440)	2,898,233 (−50,440)
+Call strategy	2,966,340 (+298,493)	2,966,340 (+158,080)	3,106,753 (+158,080)
+
+The money-market, put-floor and forward figures match the memo's workbook and FX Lab results to the dollar.
+
+Recommendation to the CFO
+
+Hedge with a forward, but don't sign at 1.1705 until the bank confirms that rate.
+
+If 1.1705 is confirmed, take it. It beats the money market by USD 215,809. It also beats the put at every rate up to 1.1899 and the unhedged position up to 1.1705, and both of those are above the top of the grid. It locks in USD 3,043,300, which is above the original USD 2,912,000 budget.
+The quote is doubtful, though. Spot and interest rates imply a forward of 1.0875. The quoted 1.1705 sits 7.6% above that and would only make sense with a USD rate of about 20%. It is also dated 18 October, when spot was about 1.12. This looks like a stale or mistaken quote, and the requote in memo §3 is still pending. Treat the 3,043,300 as unconfirmed.
+If the requote comes back near 1.0875, the forward and money market both give about USD 2,827,500. That is about USD 84,500 short of the old budget, which was set at a spot of 1.12, but it is fixed. The put costs USD 50,440 and would only beat it if the euro rose above about 1.1069 (1.0875 + 0.0194). I'd still choose the certain forward, because the brief's goal is to protect the budget. If the bank's requote is worse than the money-market rate (implied forward below 1.0875), do the money-market hedge instead.
+I would not recommend the call strategy as built. It shows the highest proceeds, but only because it sits on top of the unconfirmed 1.1705 forward. Selling the euros forward and also buying a call is not an extra hedge. The receivable is already covered, so the call becomes a separate bet that the euro will rise, at a cost of USD 76,960. The spec also says the payoff structure still needs the instructor's confirmation.
+
+Two things to note:
+
+All three grid spots are below 1.1705. So the table can't show where the unhedged line crosses the forward, as memo §4 item 3 says.
+The spec calls for the Fed H.15 rate of 4.52%, but the memo uses Treasury's 4.51%. The memo says this moves the implied forward by less than 0.0001, so the recommendation doesn't change. this was the response
