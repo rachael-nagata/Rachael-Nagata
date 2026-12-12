@@ -43,8 +43,7 @@ F_implied = S0_in × (1 + R_USD × T/360) / (1 + R_FC × T/360) = 1.0801 × 1.02
 
 Holding spot and `R_FC` fixed, the quote of 1.1705 would be consistent only with a USD rate of about 20%.
 
-**Decision:** `F0_in` stays at the bank's quote of 1.1705. I did not substitute my own rate. A requote at the current spot was requested from the instructor on [date sent]. Status: [pending / received: new quote].
-
+**Decision:** **Decision:** `F0_in` stays at the bank's quote of 1.1705. I did not substitute my own rate. A requote has not yet been requested; it is the first action item in the Stage 5 decision memo.
 ## 4. Populating the workbook and structural fixes
 
 Live values were entered through the named-range input cells (`S0_in`, `R_USD`, `R_FC`) only. `K_PUT`, `K_CALL` and `S_T_SEL` follow `S0_in` by formula. No formula errors appeared (0 errors across 217 formulas), and the sensitivity table and chart recalculated around the new spot.
