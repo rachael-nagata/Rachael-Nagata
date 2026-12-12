@@ -4,7 +4,7 @@
 **From:** Rachael Nagata, Treasury Analyst
 **Date:** 2026-12-11
 **Re:** Recommended hedge for the French publisher royalty receivable (Scenario 4)
-**Supporting work:** [market-data memo](../data/2026-12-06-game-licensing-market-data-memo.md) · [validation analysis](../../analysis/2026-12-11-game-licensing-validation-analysis.md) · workbook `capabilities/fx-hedging/model.xlsx`
+**Supporting work:** [market-data memo](https://github.com/rachael-nagata/Rachael-Nagata/blob/fbf913956463c26277984471e5799095278a22e0/data/2026-12-06-game-licensing-market-data-memo.md) · [validation analysis](../../analysis/2026-12-11-game-licensing-validation-analysis.md) · workbook `capabilities/fx-hedging/model.xlsx`
 
 ---
 
