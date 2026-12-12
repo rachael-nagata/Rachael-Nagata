@@ -54,3 +54,6 @@ What I asked: test the workbook myself in Excel, since the page says "everything
 What the assistant produced: a list of six tests to run (Name Manager, formula bar on every gray cell, changing S0_in, the checks table, colors, the chart).
 What was wrong: [write what you actually found, or write "nothing broke" if that is true].
 How I caught it: changed S0_in from 1.12 to 1.10 and confirmed the sensitivity table started at 1.045, K_PUT moved to 1.10, and the money-market result changed; then restored 1.12.
+
+## 2026-12-11
+Using only the two attached documents, compute the USD proceeds of every strategy they describe (no hedge, forward, money-market, put, and call strategy) at settlement spot rates of 0.95 × S0, S0, and 1.05 × S0, showing your calculations. Then recommend a strategy to the CFO.
